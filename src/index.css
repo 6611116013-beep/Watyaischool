@@ -1,0 +1,79 @@
+@import "tailwindcss";
+
+@layer base {
+  body {
+    font-family: 'Prompt', 'Kanit', system-ui, -apple-system, sans-serif;
+    background-color: #f8fafc;
+    color: #0f172a;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4 {
+    font-family: 'Kanit', 'Prompt', system-ui, sans-serif;
+  }
+}
+
+@keyframes waterFlow {
+  0% {
+    stroke-dashoffset: 24;
+  }
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes beaconBlink {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.25;
+    transform: scale(0.75);
+  }
+}
+
+@keyframes hazardPulse {
+  0%, 100% {
+    opacity: 0.88;
+  }
+  50% {
+    opacity: 0.55;
+  }
+}
+
+@keyframes floatBadge {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-3px);
+  }
+}
+
+.animate-water-flow {
+  animation: waterFlow 1.8s linear infinite;
+}
+
+.animate-beacon {
+  animation: beaconBlink 1.1s ease-in-out infinite;
+  transform-box: fill-box;
+  transform-origin: center;
+}
+
+.animate-hazard {
+  animation: hazardPulse 1.4s ease-in-out infinite;
+}
+
+.animate-float-badge {
+  animation: floatBadge 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-water-flow,
+  .animate-beacon,
+  .animate-hazard,
+  .animate-float-badge {
+    animation: none !important;
+  }
+}
